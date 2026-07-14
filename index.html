@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oluwatomilola Fagbore — Project Coordination Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10222F;
+    --paper:#EFEEE8;
+    --card:#FCFBF8;
+    --accent:#C1461F;
+    --accent-2:#1F6F5C;
+    --slate:#51606B;
+    --rule:#D8D4C9;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,238,232,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-wrap{
+    max-width:1080px; margin:0 auto; padding:16px 24px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+  }
+  .nav-name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; letter-spacing:0.01em;}
+  .nav-name span{color:var(--accent);}
+  nav.links{display:flex; gap:22px; font-size:13px;}
+  nav.links a{
+    text-decoration:none; color:var(--slate); font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase; letter-spacing:0.06em; font-size:11px;
+    border-bottom:1px solid transparent; padding-bottom:2px;
+    transition:border-color .2s, color .2s;
+  }
+  nav.links a:hover{color:var(--ink); border-color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:1080px; margin:0 auto; padding:72px 24px 48px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--accent);}
+  h1.title{
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:clamp(34px, 6vw, 58px); line-height:1.04; margin:0 0 20px; letter-spacing:-0.01em;
+  }
+  h1.title .role{color:var(--slate); font-weight:500; display:block; font-size:0.42em; margin-top:14px; letter-spacing:0;}
+  .hero p.lead{
+    max-width:560px; font-size:16px; color:var(--slate); margin:0 0 36px;
+  }
+
+  .stat-strip{
+    display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  }
+  .stat{
+    flex:1 1 150px; padding:16px 18px; border-right:1px solid var(--rule);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px;}
+  .stat .lbl{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--slate); text-transform:uppercase; letter-spacing:0.05em; margin-top:4px;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{max-width:1080px; margin:0 auto; padding:64px 24px;}
+  section.alt{background:var(--card); max-width:100%; }
+  section.alt > .inner{max-width:1080px; margin:0 auto; padding:64px 24px;}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px;}
+  .section-head .tag{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-2); border:1px solid var(--accent-2); padding:3px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:0.05em;}
+  .section-head h2{font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:600; margin:0;}
+
+  /* ---------- MANIFEST CARDS ---------- */
+  .manifest{
+    background:var(--card); border:1px solid var(--rule); border-radius:var(--radius);
+    margin-bottom:28px; position:relative; overflow:hidden;
+  }
+  .manifest-head{
+    display:flex; justify-content:space-between; gap:16px; align-items:flex-start;
+    padding:22px 24px; cursor:pointer; user-select:none;
+  }
+  .manifest-head .file-no{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--slate); letter-spacing:0.06em; margin-bottom:6px; display:block;
+  }
+  .manifest-head h3{font-family:'Space Grotesk',sans-serif; font-size:20px; margin:0 0 4px; font-weight:600;}
+  .manifest-head .role{font-size:13px; color:var(--slate);}
+  .stamp{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--accent-2); border:1.5px solid var(--accent-2); padding:5px 10px; border-radius:3px;
+    transform:rotate(-3deg); white-space:nowrap; flex-shrink:0; margin-top:2px;
+  }
+  .chevron{
+    width:10px; height:10px; border-right:2px solid var(--slate); border-bottom:2px solid var(--slate);
+    transform:rotate(45deg); transition:transform .25s; margin-left:8px; flex-shrink:0; margin-top:6px;
+  }
+  .manifest[open] .chevron{transform:rotate(-135deg);}
+  .manifest-head-row{display:flex; align-items:flex-start; gap:10px;}
+
+  .perf{
+    border-top:1px dashed var(--rule); margin:0 24px;
+  }
+  .manifest-body{padding:6px 24px 26px;}
+  .field{margin-top:22px;}
+  .field .k{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:8px; display:block;}
+  .field p{margin:0; font-size:14.5px; color:var(--ink);}
+  .field ul{margin:0; padding-left:18px; font-size:14.5px;}
+  .field li{margin-bottom:8px;}
+  .risk-box{
+    background:var(--paper); border-left:3px solid var(--accent); padding:14px 16px; margin-top:8px; font-size:14px;
+  }
+  .risk-box b{display:block; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent); margin-bottom:4px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .tags span{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; background:var(--paper); border:1px solid var(--rule);
+    padding:4px 9px; border-radius:20px; color:var(--slate);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px;}
+  .skill-col h4{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-2); margin:0 0 14px;}
+  .skill-col ul{list-style:none; margin:0; padding:0;}
+  .skill-col li{padding:8px 0; border-bottom:1px solid var(--rule); font-size:14.5px;}
+
+  /* ---------- CERTS ---------- */
+  .cert{display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid var(--rule); gap:12px; flex-wrap:wrap;}
+  .cert .name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px;}
+  .cert .issuer{font-size:13px; color:var(--slate);}
+  .cert .status{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; padding:4px 10px; border-radius:20px; border:1px solid var(--accent-2); color:var(--accent-2); white-space:nowrap;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-grid{display:flex; flex-wrap:wrap; gap:14px; margin-top:20px;}
+  .contact-btn{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; border:1px solid var(--ink); padding:12px 20px;
+    text-decoration:none; color:var(--ink); border-radius:2px; transition:background .2s,color .2s;
+  }
+  .contact-btn:hover{background:var(--ink); color:var(--paper);}
+  .contact-btn.primary{background:var(--ink); color:var(--paper);}
+  .contact-btn.primary:hover{background:var(--accent); border-color:var(--accent);}
+  footer{
+    text-align:center; padding:36px 24px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--slate);
+    border-top:1px solid var(--rule);
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{transition:none; opacity:1; transform:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width:640px){
+    .stat{flex:1 1 45%;}
+    nav.links{gap:14px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-wrap">
+    <div class="nav-name">OLUWATOMILOLA <span>FAGBORE</span></div>
+    <nav class="links">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Coordination Log — Portfolio</div>
+  <h1 class="title">Oluwatomilola Fagbore<span class="role">Project Coordinator · Customer Success</span></h1>
+  <p class="lead">I plan, coordinate, and deliver — across teams, vendors, and regulators. From port terminal operations to community programs, my work is turning ambiguity into a clear plan, and a plan into a finished result.</p>
+
+  <div class="stat-strip">
+    <div class="stat"><div class="num">200+</div><div class="lbl">Containers coordinated / day</div></div>
+    <div class="stat"><div class="num">60</div><div class="lbl">Guests, single-handled event</div></div>
+    <div class="stat"><div class="num">2 mo</div><div class="lbl">Fleet system built solo</div></div>
+    <div class="stat"><div class="num">3 mo</div><div class="lbl">Leadership cohort run</div></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="section-head"><span class="tag">04 Entries</span><h2>Case Studies</h2></div>
+
+  <!-- CASE STUDY 1: RO-RO -->
+  <details class="manifest reveal" open>
+    <summary class="manifest-head">
+      <div>
+        <span class="file-no">FILE NO. 001 — TERMINAL OPS</span>
+        <h3>RO-RO Container Transport &amp; Terminal Operations</h3>
+        <div class="role">Operations Coordinator</div>
+      </div>
+      <div class="manifest-head-row">
+        <span class="stamp">Ongoing</span>
+        <span class="chevron"></span>
+      </div>
+    </summary>
+    <div class="perf"></div>
+    <div class="manifest-body">
+      <div class="field">
+        <span class="k">Challenge</span>
+        <p>Reduce terminal traffic congestion and provide faster, more secure transportation for clients moving goods through the terminal — while operating within a multi-stakeholder consortium environment requiring weekly regulatory approvals.</p>
+      </div>
+      <div class="field">
+        <span class="k">Approach</span>
+        <ul>
+          <li><b>Stakeholder coordination:</b> managed relationships across clients, vessel operators, and terminal operators within the ENL consortium</li>
+          <li><b>Logistics management:</b> worked with the logistics officer to schedule and verify correct vehicle counts crossing the terminal daily</li>
+          <li><b>Regulatory compliance:</b> secured required weekly approvals from the ENL terminal to keep operations running without interruption</li>
+          <li><b>Financial oversight:</b> verified paying clients received receipts and tags; followed up on barge payments, renewals, and supporting documentation</li>
+          <li><b>Risk mitigation:</b> instituted a standby truck repair provision at the receiving terminal to cut wait times from breakdowns</li>
+        </ul>
+      </div>
+      <div class="field">
+        <span class="k">Risk Management</span>
+        <div class="risk-box"><b>Water level drops</b>Low water periodically disrupted barge movement, threatening offload schedules and creating knock-on delays.</div>
+        <div class="risk-box" style="margin-top:10px;"><b>Truck breakdowns</b>Proactively established a standby repair unit at the far terminal — cutting downtime instead of reacting to each incident.</div>
+      </div>
+      <div class="field">
+        <span class="k">Outcome</span>
+        <p>Sustained daily operations moving 200+ containers, maintaining regulatory compliance and stakeholder coordination across a multi-party consortium, while engineering fixes for recurring bottlenecks.</p>
+      </div>
+      <div class="tags"><span>Stakeholder Mgmt</span><span>Compliance</span><span>Logistics Scheduling</span><span>Risk Mitigation</span></div>
+    </div>
+  </details>
+
+  <!-- CASE STUDY 2: Fleet -->
+  <details class="manifest reveal">
+    <summary class="manifest-head">
+      <div>
+        <span class="file-no">FILE NO. 002 — SYSTEMS &amp; PROCESS</span>
+        <h3>Fleet Management System Overhaul</h3>
+        <div class="role">Project Lead (solo initiative)</div>
+      </div>
+      <div class="manifest-head-row">
+        <span class="stamp">Completed</span>
+        <span class="chevron"></span>
+      </div>
+    </summary>
+    <div class="perf"></div>
+    <div class="manifest-body">
+      <div class="field">
+        <span class="k">Challenge</span>
+        <p>Upon taking over operations, discovered the company had no structured database for its vehicle fleet — no reliable way to track inventory, registration status, repair status, or documentation.</p>
+      </div>
+      <div class="field">
+        <span class="k">Approach</span>
+        <ul>
+          <li><b>Discovery &amp; audit:</b> conducted a full physical inventory of every company vehicle, personally verifying and categorizing each one</li>
+          <li><b>System design:</b> built a tracking system segmenting vehicles by status — for-sale stock, registered fleet, under repair, license renewal due</li>
+          <li><b>Documentation control:</b> established a filing system ensuring every vehicle's paperwork was accounted for and archived</li>
+          <li><b>Process design:</b> created a key-custody structure and a daily mechanic log to track repair jobs per vehicle</li>
+          <li><b>Cross-functional collaboration:</b> partnered with a PR intern to list repaired, for-sale vehicles online</li>
+        </ul>
+      </div>
+      <div class="field">
+        <span class="k">Outcome</span>
+        <p>Delivered a fully functioning fleet tracking system — inventory, compliance, repair tracking, documentation — within 2 months, single-handedly, closing a blind spot no one had previously addressed.</p>
+      </div>
+      <div class="tags"><span>Process Design</span><span>Systems Thinking</span><span>Self-Directed</span><span>Compliance</span></div>
+    </div>
+  </details>
+
+  <!-- CASE STUDY 3: Leadership training -->
+  <details class="manifest reveal">
+    <summary class="manifest-head">
+      <div>
+        <span class="file-no">FILE NO. 003 — PROGRAM COORDINATION</span>
+        <h3>Leadership Training Program</h3>
+        <div class="role">Project Coordinator</div>
+      </div>
+      <div class="manifest-head-row">
+        <span class="stamp">Completed</span>
+        <span class="chevron"></span>
+      </div>
+    </summary>
+    <div class="perf"></div>
+    <div class="manifest-body">
+      <div class="field">
+        <span class="k">Challenge</span>
+        <p>Identify and train potential leaders across departments, building a structured path from nomination through certification and placement — while managing attendance, scheduling, and a multi-day retreat through volunteer participation.</p>
+      </div>
+      <div class="field">
+        <span class="k">Timeline</span>
+        <p>3 months total — 1 month Basic Leadership Course, 2 months Advanced Leadership Course. Weekly sessions, Fridays 8–10pm.</p>
+      </div>
+      <div class="field">
+        <span class="k">Approach</span>
+        <ul>
+          <li><b>Stakeholder alignment:</b> secured project approval and scope sign-off from the pastor and campus administration</li>
+          <li><b>Recruitment:</b> coordinated with department heads to nominate candidates and onboarded each nominee</li>
+          <li><b>Program coordination:</b> assigned courses and instructors, distributed materials, tracked 70% minimum attendance</li>
+          <li><b>Reporting:</b> delivered regular progress updates to pastors and administration</li>
+          <li><b>Applied exposure:</b> scheduled trainees into live responsibilities — leading prayers and small groups</li>
+          <li><b>Retreat logistics:</b> coordinated payment collection, accommodation, transport, and on-site scheduling</li>
+          <li><b>Graduation:</b> coordinated the ceremony, certification, and placement into department roles</li>
+        </ul>
+      </div>
+      <div class="field">
+        <span class="k">Risk Management</span>
+        <div class="risk-box"><b>Instructor conflicts</b>Assessed each course's priority to decide whether to reschedule or delay — protecting quality without stalling the program.</div>
+        <div class="risk-box" style="margin-top:10px;"><b>Retreat turnout barriers</b>Date conflicts and affordability threatened attendance. Ran a poll to find the best date, shifted the retreat one week, and coordinated peer-sponsorship so members could cover costs for others. Turnout stayed high at the cost of a one-week slip — a trade-off flagged and managed proactively.</div>
+      </div>
+      <div class="field">
+        <span class="k">Outcome</span>
+        <p>Trained and certified a full cohort of nominated leaders, with strong retreat attendance despite scheduling and cost barriers, and graduates placed into leadership roles across departments.</p>
+      </div>
+      <div class="tags"><span>Program Coordination</span><span>Conflict Resolution</span><span>Budget/Logistics</span><span>Adaptive Planning</span></div>
+    </div>
+  </details>
+
+  <!-- CASE STUDY 4: Birthday event -->
+  <details class="manifest reveal">
+    <summary class="manifest-head">
+      <div>
+        <span class="file-no">FILE NO. 004 — LIVE EVENT</span>
+        <h3>Surprise Birthday Event — 60 Guests</h3>
+        <div class="role">Project Lead / Event Coordinator</div>
+      </div>
+      <div class="manifest-head-row">
+        <span class="stamp">Completed</span>
+        <span class="chevron"></span>
+      </div>
+    </summary>
+    <div class="perf"></div>
+    <div class="manifest-body">
+      <div class="field">
+        <span class="k">Challenge</span>
+        <p>Plan and deliver a surprise event on a fixed budget of over ₦2 million, coordinating six-plus vendor streams while keeping the plan hidden from the guest of honor.</p>
+      </div>
+      <div class="field">
+        <span class="k">Approach</span>
+        <ul>
+          <li><b>Requirements gathering:</b> defined scope with the sponsor — guest count, theme, setup, timeline, budget ceiling</li>
+          <li><b>Vendor sourcing:</b> shortlisted 3 venue options against location and capacity, drove sponsor sign-off</li>
+          <li><b>Procurement:</b> negotiated pricing across decor, food, drinks, DJ, and print/content vendors, routing each for sponsor approval</li>
+          <li><b>Day-of execution:</b> managed the full event sequence — setup, cake delivery, food, DJ — with live coordination to keep the program on track</li>
+        </ul>
+      </div>
+      <div class="field">
+        <span class="k">Risk Management</span>
+        <div class="risk-box"><b>Late MC</b>The scheduled MC arrived late, risking the program in front of 60 guests. Identified a guest with strong stage presence to run impromptu commentary until the official MC arrived and took over seamlessly.</div>
+      </div>
+      <div class="field">
+        <span class="k">Outcome</span>
+        <p>Delivered on budget and within scope. Despite the MC delay, guest engagement never dropped, and the program recovered without the audience noticing a gap.</p>
+      </div>
+      <div class="tags"><span>Vendor Negotiation</span><span>Budget Ownership</span><span>Real-Time Risk Mgmt</span></div>
+    </div>
+  </details>
+</section>
+
+<section class="alt" id="skills">
+  <div class="inner">
+    <div class="section-head"><span class="tag">Toolkit</span><h2>Skills &amp; Tools</h2></div>
+    <div class="skill-grid">
+      <div class="skill-col">
+        <h4>Coordination &amp; Delivery</h4>
+        <ul>
+          <li>Stakeholder management</li>
+          <li>Vendor sourcing &amp; negotiation</li>
+          <li>Budget ownership</li>
+          <li>Scope &amp; timeline management</li>
+          <li>Risk mitigation</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Operations &amp; Compliance</h4>
+        <ul>
+          <li>Regulatory compliance (NPA, NIMASA)</li>
+          <li>Fleet &amp; documentation management</li>
+          <li>Process &amp; systems design</li>
+          <li>Client onboarding</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Tools</h4>
+        <ul>
+          <li>Trello</li>
+          <li>Microsoft Project</li>
+          <li>Asana</li>
+          <li>Google Workspace</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-head"><span class="tag">Credentials</span><h2>Certifications</h2></div>
+  <div class="cert">
+    <div><div class="name">Google Project Management Certificate</div><div class="issuer">Coursera</div></div>
+    <span class="status">In Progress</span>
+  </div>
+  <div class="cert">
+    <div><div class="name">Project Management Programme</div><div class="issuer">TS Academy</div></div>
+    <span class="status">In Progress</span>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="inner">
+    <div class="section-head"><span class="tag">Get In Touch</span><h2>Contact</h2></div>
+    <p style="max-width:480px; color:var(--slate); font-size:15px;">Open to Project Coordinator and Customer Success roles. Let's talk about how this coordination experience translates to your team.</p>
+    <div class="contact-grid">
+      <a class="contact-btn primary" href="mailto:[email protected]">Email Me</a>
+      <a class="contact-btn" href="https://linkedin.com/in/fagboretomilola" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="contact-btn" href="#">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>OLUWATOMILOLA FAGBORE — COORDINATION LOG — {{YEAR}}</footer>
+
+<script>
+  document.querySelector('footer').innerHTML = document.querySelector('footer').innerHTML.replace('{{YEAR}}', new Date().getFullYear());
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.1});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
